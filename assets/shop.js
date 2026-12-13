@@ -124,7 +124,7 @@
 		holder.innerHTML=cart.map(r=>{
 			const price=Number.isFinite(r.price)&&r.price>0?r.price:null;
 			const link=r.url+(r.url.includes('?')?'&':'?')+'highlight='+encodeURIComponent(r.code);
-			const photo=/^\/voge\/assets\/media\/[a-z0-9]+\.(?:webp|jpg|png)$/.test(r.photo)?`<img src="${h(r.photo)}" alt="">`:glyph('list');
+			const photo=/^\/voge\/assets\/media\/[0-9a-f]{2}\/[a-z0-9]+\.(?:webp|jpg|png)$/.test(r.photo)?`<img src="${h(r.photo)}" alt="">`:glyph('list');
 			return `<article class="cart-row" data-sku="${h(r.code)}">
 				<a href="${h(link)}" class="cart-photo" aria-label="Открыть в каталоге">${photo}</a>
 				<div class="cart-label"><span>${h(r.model)}</span><h3><a href="${h(link)}">${h(r.name)}</a></h3>
