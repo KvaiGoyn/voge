@@ -3,11 +3,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      full:
-        type: boolean
-        description: Include all spare part photos in the Pages archive
-        default: false
 
 permissions:
   contents: read
@@ -24,8 +19,6 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 .github/prepare-pages.py "$RUNNER_TEMP/site"
-        env:
-          FULL: ${{ inputs.full }}
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: ${{ runner.temp }}/site
