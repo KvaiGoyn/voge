@@ -243,6 +243,8 @@ html:has(.model-sequence){scroll-padding-top:0;scrollbar-color:#746453 #141311}
  clip-path:none;mask-image:none;opacity:0;visibility:hidden;transition:opacity .135s ease-in,visibility 0s .135s
 }
 .is-driving .rider-copy.is-near{opacity:1;visibility:visible;transition:opacity .26s ease-out .095s}
+/* measure() stacks the chapters before the first data-stop is selected. */
+.is-driving:not([data-stop]) .rider-copy{transition:none}
 .is-driving .spin-pad{z-index:5}
 .beyond .spin-help{opacity:.93;text-shadow:0 1px 5px #000,0 1px 15px #000;pointer-events:none}
 .ride-veil:before,.ride-veil:after{transition:opacity .3s ease}
