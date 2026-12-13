@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e1e3e5">
+  <meta name="description" content="VOGE CU625 2025. Интерактивная модель мотоцикла с обзором на 360°.">
+  <!-- CC0 environments: https://polyhaven.com/a/nowhere_road and https://polyhaven.com/a/modern_evening_street -->
+  <title>VOGE CU625 · 2025</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box }
+    [hidden] { display: none !important }
+    html, body, main, canvas { margin: 0; width: 100%; height: 100%; overflow: hidden }
+    html { overscroll-behavior: none; background: #e1e3e5 }
+    body { font: 15px/1.45 system-ui, sans-serif; color: #25292c; user-select: none; -webkit-user-select: none }
+    main {
+      position: relative; isolation: isolate;
+      background:
+        radial-gradient(ellipse 75% 64% at 51% 47%, #fff9, transparent 98%),
+        linear-gradient(178deg,#c8cbd0 0%, #e5e7ea 38%, #f5f6f7 65%, #e2e4e6 100%);
+    }
+    canvas { position: absolute; inset: 0; display:block; touch-action: none; -webkit-tap-highlight-color:transparent; cursor: grab; outline: none }
+    canvas[data-hold] { cursor: grabbing }
+    canvas:not([data-ready]), canvas:not([data-ready]) ~ #controls { visibility: hidden }
+    canvas:focus-visible { outline: 2px solid #756044; outline-offset: -4px }
+    #still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none }
+    #status { position:absolute; bottom:max(5%, env(safe-area-inset-bottom)); width:100%; margin:0; text-align:center; pointer-events:none }
+    #status:empty { display: none }
+  </style>
+<meta name="viewer-origin" content="fb5c9e40632174aa29561064780412c9670d2512fc4e332f89e22b4f2ebbb60b"><link rel="stylesheet" href="/voge/assets/fonts.css"><style>:root {
+    --edge:clamp(16px,2.4vw,36px);
+    --bottom:clamp(18px,3.2vh,38px);
+    --ink:#242629;
+    --button:48px;
+    --top:max(var(--edge),env(safe-area-inset-top));
+}
+button {
+    display:flex; align-items:center; justify-content:center;
+    border:0; background:transparent; color:inherit; font:inherit; padding:0;
+    appearance:none; cursor:pointer; outline-offset:3px; touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+}
+button:focus-visible { outline:3px solid #5b9cde }
+button svg {
+    display:block; width:22px; height:22px; flex:none; fill:none; stroke:currentColor;
+    stroke-linecap:round; stroke-linejoin:round; stroke-width:1.75;
+}
+#controls { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Liberation Sans", sans-serif; color:var(--ink) }
+.frost {
+    background:rgba(255,255,255,.86); backdrop-filter:blur(16px);
+    border:1px solid #ffffff94; border-radius:999px;
+    box-shadow:0 2px 6px #15181e09,0 6px 26px #0f17210c,inset 0 1px 0 #ffffff40;
+}
+#place,.view button { height:var(--button); transition:background .16s,opacity .18s,transform .15s }
+.view button:active,#place:active { transform:scale(.94) }
+.location { position:absolute; top:var(--top); left:max(var(--edge),env(safe-area-inset-left)); z-index:2 }
+#place { gap:10px; padding:0 14px 0 7px; font-size:15px; font-weight:600 }
+#place svg { width:17px; stroke-width:2; margin-left:3px; transition:transform .19s }
+#place[aria-expanded=true] svg { transform:rotate(180deg) }
+.sample {
+    display:block; width:34px; height:32px; border-radius:11px; background-size:cover;
+    background-image:var(--studio); background-position:center; box-shadow:inset 0 0 0 1px #1113181c;
+}
+#place .sample { border-radius:50%; width:calc(var(--button) - 16px); height:calc(var(--button) - 16px) }
+#scenes { position:absolute; left:0; margin-top:9px; padding:6px; border-radius:23px; width:208px; font-size:15px; font-weight:500; background:#fffffff2 }
+#scenes button { width:100%; justify-content:flex-start; gap:12px; padding:8px; border-radius:17px; text-align:left }
+#scenes [aria-pressed=true] { background:#15191f0e; font-weight:600 }
+#scenes [aria-pressed=true]::after {
+    content:""; width:6px; height:11px; border:solid currentColor;
+    border-width:0 2px 2px 0; transform:rotate(45deg); margin:-2px 8px 0 auto;
+}
+#scenes .sample { width:52px; height:38px }
+[data-place="city"] .sample, #place[data-current="city"] .sample { background-image:var(--city) }
+[data-place="road"] .sample, #place[data-current="road"] .sample { background-image:var(--road) }
+.view { position:absolute; top:var(--top); right:max(var(--edge),env(safe-area-inset-right)); display:flex; gap:10px }
+.view button { width:var(--button) }
+#dock {
+    position:absolute; display:flex; align-items:stretch; padding:7px; border-radius:26px;
+    left:50%; transform:translateX(-50%); bottom:calc(var(--bottom) + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(42,45,50,.96),rgba(22,24,28,.97)); color:#f4f4f6;
+    box-shadow:0 12px 29px -9px #070d1840,0 2px 4px #17202e20,inset 0 1px 0 #ffffff38;
+    backdrop-filter:blur(22px);
+}
+.beams,.toggles { display:flex }
+.toggles { position:relative; margin-left:15px }
+.toggles::before { content:""; position:absolute; top:16%; height:68%; width:1px; left:-8px; background:#ffffff31 }
+#dock button {
+    flex-direction:column; gap:5px; width:clamp(82px,7vw,100px); height:66px; padding-top:2px; border-radius:19px;
+    font-size:13px; font-weight:500; line-height:1.28; transition:color .18s,background .18s;
+}
+#dock button svg { width:28px; height:24px; stroke-width:1.8 }
+#dock button[aria-pressed=true] { color:var(--ink); background:#fafafa; font-weight:600 }
+#dock [data-beam="low"][aria-pressed=true] { background:#d3f5e1; color:#135438 }
+#dock [data-beam="high"][aria-pressed=true] { background:#d7eaff; color:#174e94 }
+#hazard svg { color:#ff7065 }
+#dock #hazard[aria-pressed=true] { background:#a42d26; color:white }
+#dock #hazard[aria-pressed=true] svg { color:#ffc0b8 }
+#dock #hazard.pulse svg { color:#fff; filter:drop-shadow(0 0 5px #ffbc92) }
+#dock #stand[aria-pressed=true] { background:#f3dec6; color:#573d29 }
+#clean .collapse, .clean #clean .expand, .clean #reset, .clean .location, .clean #dock { display:none }
+.clean #clean .collapse { display:block }
+.clean #clean { opacity:.33 }
+@media (hover:hover) {
+    #place:hover,.view button:hover { background:white }
+    #scenes button:hover { background:#16192116 }
+    #dock button[aria-pressed=false]:hover { background:#ffffff13 }
+    .clean #clean:hover { opacity:1 }
+}
+@media (max-width:620px) {
+    :root { --button:44px; --edge:14px; --bottom:16px }
+    #place { font-size:14px; gap:8px; padding-right:11px }
+    .view { gap:7px }
+    #dock { width: min(94%,458px); padding:5px; border-radius:22px }
+    .beams { flex:2.86 }
+    .toggles { flex:2.14; margin-left:7px }
+    .toggles::before { left:-4px }
+    #dock button { flex:1; min-width:0; width:auto; height:62px; font-size:clamp(10px,2.89vw,12px); border-radius:17px }
+    #dock button svg { width:26px; height:22px }
+}
+@media (max-height:520px) {
+    :root { --button:40px; --edge:12px; --bottom:8px }
+    #dock { padding:4px; border-radius:19px }
+    #dock button { width:72px; height:46px; gap:1px; font-size:11px; border-radius:15px }
+    #dock button svg { width:23px; height:21px }
+    #scenes { max-height:calc(100dvh - 78px); overflow:auto }
+}
+@media (prefers-reduced-motion:reduce) {
+    *, *::before, *::after { transition:none !important }
+}
+
+:root{--gold:#eabe83;--black:#121315;--edge:28px;--button:44px;--bottom:21px}
+#controls{font-family:Onest,sans-serif}
+.frost,.view button{border-radius:8px;box-shadow:0 2px 6px #10121412}
+#place{display:none}
+#scenes,#scenes[hidden]{display:flex!important;position:static;width:auto;gap:4px;padding:4px;border-radius:8px;margin:0}
+#scenes button{font-size:14px;gap:8px;border-radius:5px;padding:6px 12px 6px 6px}
+#scenes button[aria-pressed=true]{background:var(--black);color:white}
+#scenes button[aria-pressed=true]:after{display:none}
+#scenes .sample{width:32px;height:26px;border-radius:3px}
+#dock{border-radius:11px;padding:6px;background:#141517f5}
+#dock button{border-radius:6px;height:62px;font:500 13px Onest;width:91px}
+#dock button[aria-pressed=true]:not(#hazard){background:var(--gold);color:#171717}
+#status{font-family:Onest}
+@media(max-width:640px){
+:root{--edge:12px;--button:40px}
+#scenes button{padding:6px;font-size:12px}#scenes .sample{display:none}#dock button{width:auto;font-size:11px}#dock{max-width:95%}
+}
+@media(max-height:520px){#dock button{height:45px;font-size:11px;width:68px}:root{--edge:10px;--bottom:6px;--button:36px}#scenes button{font-size:12px;padding:4px}#scenes .sample{display:none}}
+@media(max-width:360px){#dock button{font-size:9px}#scenes button{padding:4px}#dock{padding:4px}}
+
+#part-pins{position:absolute;inset:0;pointer-events:none;z-index:1}
+.clean #part-pins,.clean #nodes-toggle{display:none}
+#nodes-toggle[aria-pressed=true]{background:var(--gold);color:var(--black);border-color:#e4b578}
+.view,#dock{z-index:3}
+.hotspot{position:absolute;left:0;top:0;width:38px;height:38px;pointer-events:auto;will-change:transform;color:#121315}
+.hotspot i{display:flex;position:relative;align-items:center;justify-content:center;width:22px;height:22px;border-radius:100%;border:1.75px solid #fff;background:var(--gold);box-shadow:0 2px 6px #0006;transition:scale .18s ease-out}
+.hotspot i:before,.hotspot i:after{content:'';position:absolute;width:9px;height:1.6px;background:#171719}
+.hotspot i:after{transform:rotate(90deg)}
+.hotspot span{display:none;pointer-events:none;position:absolute;left:100%;white-space:nowrap;top:50%;transform:translateY(-50%);background:var(--ink);color:#fff;font-size:14px;font-weight:580;padding:6px 11px;border-radius:4px}
+.hotspot.lefty span{right:100%;left:auto}
+.hotspot:is(:hover,:focus-visible) span{display:block}
+.hotspot:is(:hover,:focus-visible){z-index:1}
+.hotspot:is(:hover,:focus-visible) i{scale:1.18}
+html[data-embed="1"]{--button:37px;--edge:15px;--bottom:10px}
+html[data-embed="1"] #dock button{height:48px;width:74px;font-size:11px}
+html[data-embed="1"] #dock button svg{width:24px;height:20px}
+html[data-embed="1"] #scenes button{font-size:13px;padding:5px 10px}
+html[data-embed="1"] #scenes .sample{display:none}
+@media(max-width:670px){
+ .view{gap:4px}
+ :root{--edge:10px;--button:36px}
+ #scenes button,html[data-embed="1"] #scenes button{padding:5px 6px;font-size:12px}
+ #dock button,html[data-embed="1"] #dock button{width:auto;min-width:0;font-size:10px}
+ html[data-embed="1"]{--button:33px;--edge:8px;--bottom:8px}
+ .view button svg{width:19px;height:19px}
+ .hotspot i{width:20px;height:20px}
+}
+@media(max-width:347px){
+ .view{gap:3px}
+ :root,html[data-embed="1"]{--button:30px;--edge:7px}
+ #scenes button,html[data-embed="1"] #scenes button{padding:5px 4px;font-size:11px}
+ #dock button,html[data-embed="1"] #dock button{font-size:9px}
+}
+
+html[data-gallery="1"],html[data-gallery="1"] body,html[data-gallery="1"] main{background:transparent!important;color:transparent}
+html[data-gallery="1"] #controls,html[data-gallery="1"] #still,html[data-gallery="1"] #status{display:none!important}
+html[data-gallery="1"] canvas{touch-action:pan-y;cursor:grab}
+
+/* The studio, outdoor locations and a neutral light box share the same controls. */
+html:not([data-gallery="1"]),html:not([data-gallery="1"]) main{background:#100f0e url(/voge/assets/atelier.webp) 52% 50% / cover no-repeat}
+html:not([data-gallery="1"])[data-room="studio"] main{background:radial-gradient(ellipse 75% 64% at 51% 47%,#fff9,transparent 98%),linear-gradient(178deg,#c8cbd0,#f5f6f7 65%,#e2e4e6)}
+#still{inset:4% 5% 10%;width:90%;height:86%}
+#status{color:#ffebd4;text-shadow:0 2px 6px #000b}
+html[data-room="studio"] #status{color:#181819;text-shadow:none}
+.frost,.view button.frost,#scenes.frost{
+ border:1px solid #fff3;border-radius:6px;color:#f5f2ee;
+ background:#161617d6;backdrop-filter:blur(19px);box-shadow:0 8px 26px #09090820
+}
+.view button.frost{width:var(--button);height:var(--button);padding:0}
+#scenes.frost{padding:5px;gap:2px}
+#scenes button{font:500 14px/1.3 Onest,sans-serif;min-height:37px;padding:4px 11px 4px 5px}
+#scenes button[aria-pressed=true]{background:#eabe83;color:#1b1610}
+[data-place="gallery"] .sample,#place[data-current="gallery"] .sample{background-image:url(/voge/assets/atelier.webp);background-position:66% 60%}
+#scenes .sample{width:32px;height:26px}
+#dock{background:#121314e8;border:1px solid #ffffff3d;box-shadow:0 6px 26px #07040340;border-radius:8px;gap:0}
+#dock button{border-radius:4px}
+#nodes-toggle.frost[aria-pressed=true]{background:var(--gold);color:#171717;border-color:#eabe83}
+#controls.clean #scenes{display:none!important}
+.hotspot i{box-shadow:0 0 0 5px #ffe4b634,0 2px 6px #0706018c;background:#f8cb8e;border-color:#fff5e3}
+.hotspot:focus-visible{outline-color:#98daff}
+@media(min-width:671px) and (max-width:970px){
+ #scenes button,#scenes button[aria-pressed=true]{font-size:13px;padding:6px 9px}
+ #scenes .sample{display:none}
+}
+@media(max-width:670px){
+ #place{display:flex;padding:5px 9px 5px 6px;gap:8px;font:550 14px Onest,sans-serif}
+ #place .sample{display:block;width:28px;height:24px;border-radius:3px}
+ #place svg{width:15px;margin-left:1px}
+ #scenes.frost{position:absolute;display:flex;flex-direction:column;gap:2px;width:175px;margin:6px 0 0;left:0}
+ #scenes[hidden].frost{display:none!important}
+ #scenes button,html[data-embed="1"] #scenes button{width:100%;font-size:14px;min-height:44px;padding:6px 8px;justify-content:start}
+ #scenes .sample,html[data-embed="1"] #scenes .sample{display:block;width:33px;height:26px}
+ .location{z-index:5}
+ #dock{padding:5px;max-width:calc(100vw - 20px)}
+ #dock button,html[data-embed="1"] #dock button{font-size:clamp(10px,2.77vw,12px);padding-inline:0;width:calc((100vw - 55px)/5);max-width:84px;gap:6px}
+ .toggles{margin-left:10px}
+ .toggles:before{left:-5px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#scenes button{white-space:nowrap;flex:none;width:auto}
+#scenes .sample{flex:none}
+@media(max-width:670px){#scenes button{width:100%}}
+
+:root{--studio:linear-gradient(180deg,#bdc4cb 2%,#fff 72%,#c9ced4);--road:url(worlds/road-tile.webp);--city:url(worlds/city-tile.webp)}</style></head>
+<body>
+  <main aria-label="VOGE CU625 2025">
+    <img id="still" alt="VOGE CU625 2025" src="stills/black.webp">
+    <canvas tabindex="0" role="application" aria-label="VOGE CU625. Перетаскивайте мышью или пальцем для поворота. Колесо или два пальца меняют масштаб. Правая кнопка или два пальца сдвигают вид. Двойное нажатие возвращает исходный ракурс. С клавиатуры работают стрелки, плюс, минус и Home."></canvas>
+    <p id="status" role="status" aria-live="polite"></p>
+    <noscript>Для вращения модели включите JavaScript.</noscript>
+  <section id="controls" aria-label="Управление мотоциклом" hidden>
+  <div class="location">
+    <button id="place" data-current="gallery" class="frost" type="button" aria-expanded="false" aria-controls="scenes" title="Сменить локацию">
+      <span class="sample" aria-hidden="true"></span>
+      <span id="placeName">Студия</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div id="scenes" class="frost" role="group" aria-label="Локация">
+      <button type="button" data-place="gallery" aria-pressed="true"><span class="sample"></span>Студия</button>
+      <button type="button" data-place="studio" aria-pressed="false"><span class="sample"></span>Белый зал</button>
+      <button type="button" data-place="road" aria-pressed="false"><span class="sample"></span>Трасса</button>
+      <button type="button" data-place="city" aria-pressed="false"><span class="sample"></span>Город</button>
+    </div>
+  </div>
+  <div class="view">
+    <button class="frost" type="button" aria-label="Сбросить ракурс" title="Сбросить ракурс (Home)" id="reset">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10a8.6 8.6 0 1 1 2.1 8M3.5 4.5V10H9"/></svg>
+    </button>
+    <button class="frost" type="button" aria-label="Скрыть управление" title="Скрыть управление (H)" id="clean" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="expand" d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>
+        <path class="collapse" d="M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5"/>
+      </svg>
+    </button>
+  </div>
+  <div id="dock" role="group" aria-label="Свет и подножка">
+    <div class="beams" role="group" aria-label="Фара">
+      <button type="button" aria-label="Выключить фару" data-beam="off" aria-pressed="true" title="Фара выключена">
+        <svg viewBox="0 0 28 24" aria-hidden="true"><path d="M14 2.8v9M8.2 5.65a8.4 8.4 0 1 0 11.6 0"/></svg>
+        Выкл.
+      </button>
+      <button type="button" aria-label="Ближний свет" data-beam="low" aria-pressed="false">
+        <svg viewBox="0 0 28 24" aria-hidden="true"><path d="M14.4 3.8c5.9 0 11.1 3.2 11.1 8.2s-5.2 8.2-11.1 8.2c-2.8-4.1-2.8-12.3 0-16.4ZM2.5 8.5 9 5.4M2.5 14.1 9 11m-6.5 8.7L9 16.6"/></svg>
+        Ближний
+      </button>
+      <button type="button" aria-label="Дальний свет" data-beam="high" aria-pressed="false">
+        <svg viewBox="0 0 28 24" aria-hidden="true"><path d="M14.4 3.8c5.9 0 11.1 3.2 11.1 8.2s-5.2 8.2-11.1 8.2c-2.8-4.1-2.8-12.3 0-16.4ZM2.5 6H9M2.5 12H9M2.5 18H9"/></svg>
+        Дальний
+      </button>
+    </div>
+    <div class="toggles">
+      <button type="button" aria-label="Аварийка" id="hazard" aria-pressed="false" title="Аварийная сигнализация">
+        <svg viewBox="0 0 28 24" aria-hidden="true"><path d="M12.35 3.7a1.9 1.9 0 0 1 3.3 0l8.76 15.06A1.78 1.78 0 0 1 22.87 21H5.13a1.78 1.78 0 0 1-1.54-2.24ZM14 8l5.2 9H8.8Z"/></svg>
+        Аварийка
+      </button>
+      <button type="button" aria-label="Подножка" id="stand" aria-pressed="false" title="Поставить на боковую подножку">
+        <svg viewBox="0 0 28 24" aria-hidden="true">
+          <path d="M3.5 21h21M3.5 17.5H10l8-10m4.7-1.2H25M6.5 5.5h8.7"/><circle cx="18.9" cy="5.6" r="3.1"/><path d="m9.2 6 4.6 6.7" stroke-width="1.45"/>
+        </svg>
+        Подножка
+      </button>
+    </div>
+  </div>
+</section>
+</main>
+  
+  <script defer src="viewer.js?v=337ea9b5"></script>
+</body>
+</html>
